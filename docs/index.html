@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCS Rules &amp; FD Instructions Archive</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle folders" title="Folders">&#9776;</button>
+        <div class="brand-badge">HCS</div>
+        <div>
+          <h1>HCS Rules &amp; FD Instructions</h1>
+          <p id="subtitle" class="subtitle">Loading document catalog…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="https://github.com/aovikasmittal-ai/hcs-rules" target="_blank" rel="noopener noreferrer">
+          GitHub Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Folders">
+      <div class="sidebar-header">
+        <span>Folders</span>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close folders">&times;</button>
+      </div>
+      <div id="folderTree" class="folder-tree"></div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <main class="main">
+      <section class="controls">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search rules, instructions, dates, topics… (press / to focus)"
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+          </div>
+          <select id="sortSelect" class="select-input" aria-label="Sort documents">
+            <option value="path">Sort: Folder &amp; Name</option>
+            <option value="name">Sort: Name (A–Z)</option>
+            <option value="size-desc">Sort: Largest First</option>
+            <option value="size-asc">Sort: Smallest First</option>
+          </select>
+        </div>
+
+        <div class="filter-row">
+          <div id="typeChips" class="chips" role="tablist" aria-label="File types">
+            <button class="chip active" data-kind="all">All</button>
+            <button class="chip" data-kind="pdf">PDF</button>
+            <button class="chip" data-kind="image">Images</button>
+            <button class="chip" data-kind="office">Word / Excel / PPT</button>
+            <button class="chip" data-kind="html">HTML</button>
+          </div>
+
+          <label class="toggle-pill" title="Hide identical duplicate files across subfolders">
+            <input id="uniqueToggle" type="checkbox" />
+            <span id="uniqueLabel">Unique files only</span>
+          </label>
+        </div>
+
+        <div class="status-bar">
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+          <div id="resultCount" class="result-count"></div>
+        </div>
+      </section>
+
+      <section id="quickFolders" class="quick-folders"></section>
+
+      <section id="docList" class="doc-list" aria-live="polite"></section>
+
+      <div id="loadMoreWrap" class="load-more-wrap hidden">
+        <button id="loadMoreBtn" class="btn btn-primary">Load more documents</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modalBadge" class="type-badge">PDF</span>
+          <div>
+            <h2 id="modalTitle">Document Preview</h2>
+            <p id="modalPath" class="modal-path"></p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a id="modalNewTab" class="btn btn-secondary hidden" target="_blank" rel="noopener noreferrer">Open in Tab</a>
+          <a id="modalDownload" class="btn btn-primary" download>Download</a>
+          <a id="modalGithub" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button id="closeModalBtn" class="icon-btn" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
